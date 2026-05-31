@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Workflow Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Order Workflow Tracker</h1>
+    <p>Minimal Kanban board for managing production orders</p>
+</header>
+
+<section class="form-section">
+    <h2>Create New Order</h2>
+
+    <form id="orderForm">
+        <input type="text" id="customerAlias" placeholder="Customer name / alias">
+        <input type="text" id="productName" placeholder="Order / product name">
+        <input type="number" id="quantity" placeholder="Quantity" min="1">
+        <input type="number" id="price" placeholder="Price" step="0.01">
+
+        <label class="date-label">
+            Deadline
+            <input type="date" id="deadline" required>
+        </label>
+
+        <select id="stage">
+            <option value="ORDERED">Ordered</option>
+            <option value="PRINTING">Printing</option>
+            <option value="CLEANING">Cleaning</option>
+            <option value="PRIMING">Priming</option>
+            <option value="PAINTING">Painting</option>
+            <option value="VARNISHING">Varnishing</option>
+            <option value="PACKING">Packing</option>
+            <option value="SHIPPED">Shipped</option>
+        </select>
+
+        <textarea id="notes" placeholder="Notes"></textarea>
+
+        <button type="submit">Add Order</button>
+    </form>
+</section>
+
+<main id="kanbanBoard" class="kanban-board"></main>
+
+<script src="app.js"></script>
+</body>
+</html>

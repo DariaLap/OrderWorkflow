@@ -1,0 +1,217 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f5fb;
+    color: #2d2638;
+}
+
+header {
+    padding: 28px 40px;
+    background: linear-gradient(135deg, #5f3dc4, #8b5cf6);
+    color: white;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin: 8px 0 0;
+    opacity: 0.9;
+}
+
+.form-section {
+    margin: 24px 40px;
+    padding: 20px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(52, 35, 91, 0.08);
+}
+
+.form-section h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    border-radius: 10px;
+}
+
+input,
+select,
+textarea {
+    padding: 10px 12px;
+    border: 1px solid #d8d0e8;
+    background: #fff;
+}
+
+textarea {
+    grid-column: span 3;
+    min-height: 42px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    background: #6d4bcf;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    padding: 10px 14px;
+}
+
+button:hover {
+    background: #5937b8;
+}
+
+.date-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #5d526d;
+}
+
+.date-label input {
+    width: 100%;
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(220px, 1fr));
+    gap: 16px;
+    padding: 0 40px 40px;
+    overflow-x: auto;
+}
+
+.column {
+    min-height: 420px;
+    padding: 12px;
+    background: #eee8f8;
+    border-radius: 14px;
+}
+
+.column h3 {
+    margin: 4px 0 12px;
+    font-size: 15px;
+    color: #4a386f;
+}
+
+.card {
+    padding: 14px;
+    margin-bottom: 12px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(52, 35, 91, 0.08);
+    cursor: grab;
+    border-left: 4px solid #7c5ce6;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.card p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #5d526d;
+}
+
+.card .notes {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee8f8;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-btn {
+    background: #f1eaff;
+    color: #5f3dc4;
+    border-radius: 8px;
+    padding: 5px 8px;
+}
+
+.edit-btn:hover {
+    background: #e0d4ff;
+}
+
+.delete-btn {
+    margin-top: 10px;
+    padding: 7px 10px;
+    width: 100%;
+    background: #e9ddff;
+    color: #4a2fa3;
+}
+
+.delete-btn:hover {
+    background: #dac7ff;
+}
+
+.edit-form {
+    margin-top: 10px;
+    display: grid;
+    gap: 8px;
+}
+
+.edit-form input,
+.edit-form select,
+.edit-form textarea {
+    width: 100%;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-actions button {
+    padding: 7px 10px;
+}
+
+.drag-over {
+    outline: 2px dashed #7c5ce6;
+    background: #e2d8f6;
+}
+
+@media (max-width: 900px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    textarea {
+        grid-column: span 1;
+    }
+}
+.card.deadline-yellow {
+    border-left-color: #f5c542;
+}
+
+.card.deadline-red {
+    border-left-color: #e55353;
+}

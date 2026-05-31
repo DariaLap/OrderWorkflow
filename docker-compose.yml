@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: ordertracker-db
+    environment:
+      POSTGRES_DB: ordertracker
+      POSTGRES_USER: orderuser
+      POSTGRES_PASSWORD: orderpass
+    ports:
+      - "5433:5432"
+    volumes:
+      - ordertracker_data:/var/lib/postgresql/data
+
+volumes:
+  ordertracker_data:
