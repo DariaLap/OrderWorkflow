@@ -9,35 +9,10 @@ const stages = [
     "SHIPPED"
 ];
 
-const kanbanBoard = document.getElementById("kanbanBoard");
-const orderForm = document.getElementById("orderForm");
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const clearSearchButton = document.getElementById("clearSearchButton");
 
-document.addEventListener("DOMContentLoaded", loadOrders);
-
-orderForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    const order = {
-        customerAlias: document.getElementById("customerAlias").value || "Customer Name",
-        productName: document.getElementById("productName").value || "New Order",
-        quantity: Number(document.getElementById("quantity").value) || 1,
-        price: Number(document.getElementById("price").value) || 0,
-        deadline: document.getElementById("deadline").value,
-        stage: document.getElementById("stage").value || "ORDERED",
-        notes: document.getElementById("notes").value || "No notes yet"
-    };
-
-    await fetch("/api/orders", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(order)
-    });
-
-    orderForm.reset();
-    loadOrders();
-});
 
 async function loadOrders() {
     const response = await fetch("/api/orders");
@@ -102,33 +77,80 @@ async function showEditForm(id) {
     card.draggable = false;
 
     card.innerHTML = `
-        <form class="edit-form" onsubmit="updateOrder(event, ${id}, '${order.deadline}')">
-            <input type="text" id="editCustomerAlias${id}" value="${order.customerAlias}">
-            <input type="text" id="editProductName${id}" value="${order.productName}">
-            <input type="number" id="editQuantity${id}" value="${order.quantity}" min="1">
-            <input type="number" id="editPrice${id}" value="${order.price}" step="0.01">
+    <form class="edit-form" onsubmit="updateOrder(event, ${id}, '${order.deadline}')">
 
-            <label class="date-label">
-    Deadline
-    <input type="date" id="editDeadline${id}" value="${order.deadline || ""}">
-</label>
+        <div class="edit-field">
+            <label>Customer</label>
+            <input
+                type="text"
+                id="editCustomerAlias${id}"
+                value="${order.customerAlias}"
+            >
+        </div>
 
+        <div class="edit-field">
+            <label>Product</label>
+            <input
+                type="text"
+                id="editProductName${id}"
+                value="${order.productName}"
+            >
+        </div>
+
+        <div class="edit-field">
+            <label>Quantity</label>
+            <input
+                type="number"
+                id="editQuantity${id}"
+                value="${order.quantity}"
+                min="1"
+            >
+        </div>
+
+        <div class="edit-field">
+            <label>Price</label>
+            <input
+                type="number"
+                id="editPrice${id}"
+                value="${order.price}"
+                step="0.01"
+            >
+        </div>
+
+        <div class="edit-field">
+            <label>Deadline</label>
+            <input
+                type="date"
+                id="editDeadline${id}"
+                value="${order.deadline || ""}"
+            >
+        </div>
+
+        <div class="edit-field">
+            <label>Stage</label>
             <select id="editStage${id}">
                 ${stages.map(stage => `
-                    <option value="${stage}" ${stage === order.stage ? "selected" : ""}>
+                    <option
+                        value="${stage}"
+                        ${stage === order.stage ? "selected" : ""}
+                    >
                         ${formatStageName(stage)}
                     </option>
                 `).join("")}
             </select>
+        </div>
 
+        <div class="edit-field edit-field-full">
+            <label>Notes</label>
             <textarea id="editNotes${id}">${order.notes || ""}</textarea>
+        </div>
 
-            <div class="edit-actions">
-                <button type="submit">Save</button>
-                <button type="button" onclick="loadOrders()">Cancel</button>
-            </div>
-        </form>
-    `;
+        <div class="edit-actions">
+            <button type="submit">Save</button>
+            <button type="button" onclick="loadOrders()">Cancel</button>
+        </div>
+    </form>
+`;
 }
 
 async function updateOrder(event, id, originalDeadline) {
@@ -241,4 +263,49 @@ function getDeadlineClass(deadline) {
     }
 
     return "";
+
 }
+async function searchOrders(event) {
+    if (event) {
+        event.preventDefault();
+    }
+
+    const input = document.getElementById("searchInput");
+    const query = input.value.trim();
+
+    const url = query
+        ? `/api/orders?query=${encodeURIComponent(query)}`
+        : "/api/orders";
+
+    console.log("Search URL:", url);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        console.error("Search failed:", response.status);
+        return false;
+    }
+
+    const orders = await response.json();
+
+    console.log("Found orders:", orders);
+
+    renderBoard(orders);
+
+    return false;
+}
+
+async function clearSearch() {
+    const input = document.getElementById("searchInput");
+    input.value = "";
+
+    const response = await fetch("/api/orders");
+    const orders = await response.json();
+
+    renderBoard(orders);
+}
+
+searchForm.addEventListener("submit", searchOrders);
+
+clearSearchButton.addEventListener("click", clearSearch);
+loadOrders();

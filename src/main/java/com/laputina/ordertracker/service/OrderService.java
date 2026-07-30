@@ -67,4 +67,14 @@ public class OrderService {
 
         orderRepository.deleteById(id);
     }
+
+    //SEARCH
+    public List<Order> searchOrders(String query) {
+
+        if (query == null || query.isBlank()) {
+            return orderRepository.findAll();
+        }
+
+        return orderRepository.search(query.trim());
+    }
 }

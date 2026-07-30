@@ -19,8 +19,10 @@ public class OrderController {
 
     // GET all orders
     @GetMapping
-    public List<Order> getAllOrders() {
-        return orderService.getAllOrders();
+    public List<Order> getOrders(
+            @RequestParam(required = false) String query
+    ) {
+        return orderService.searchOrders(query);
     }
 
     // GET order by id
@@ -59,4 +61,5 @@ public class OrderController {
     public void deleteOrder(@PathVariable Long id) {
         orderService.deleteOrder(id);
     }
+
 }

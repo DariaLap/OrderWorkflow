@@ -11,6 +11,27 @@
     <h1>Order Workflow Tracker</h1>
     <p>Minimal Kanban board for managing production orders</p>
 </header>
+<form
+        id="searchForm"
+        class="search-container"
+        onsubmit="searchOrders(event); return false;"
+>
+    <input
+            id="searchInput"
+            type="search"
+            placeholder="Search orders..."
+    >
+
+    <button type="submit">Search</button>
+
+    <button
+            type="button"
+            id="clearSearchButton"
+            onclick="clearSearch()"
+    >
+        Clear
+    </button>
+</form>
 
 <section class="form-section">
     <h2>Create New Order</h2>
